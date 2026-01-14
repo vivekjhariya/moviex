@@ -1,14 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import HeroSection from '../components/home/HeroSection';
 import ContentRow from '../components/home/ContentRow';
-import { 
-  fetchTrendingMovies, 
-  fetchPopularMovies, 
-  fetchTopRatedMovies,
-  fetchMoviesByGenre,
-  fetchPopularTVShows,
-  formatMoviesData
-} from '../services/tmdbApi';
 import './HomePage.css';
 
 const HomePage = () => {
@@ -18,76 +10,65 @@ const HomePage = () => {
   useEffect(() => {
     const loadContent = async () => {
       try {
-        const [trending, popular, topRated, action, tvShows, comedy] = await Promise.all([
-          fetchTrendingMovies(),
-          fetchPopularMovies(),
-          fetchTopRatedMovies(),
-          fetchMoviesByGenre(28), // Action genre ID
-          fetchPopularTVShows(),
-          fetchMoviesByGenre(35) // Comedy genre ID
-        ]);
-
-        // Format all movies with trailers
-        const [formattedTrending, formattedPopular, formattedTopRated, formattedAction, formattedTV, formattedComedy] = await Promise.all([
-          formatMoviesData(trending.slice(0, 20)),
-          formatMoviesData(popular.slice(0, 20)),
-          formatMoviesData(topRated.slice(0, 20)),
-          formatMoviesData(action.slice(0, 20)),
-          formatMoviesData(tvShows.slice(0, 20)),
-          formatMoviesData(comedy.slice(0, 20))
-        ]);
-
-        setContentRows([
+        // Demo data with better structure
+        const demoContent = [
           {
             title: 'Trending Now',
             category: 'trending',
-            items: formattedTrending
+            items: Array.from({ length: 12 }, (_, i) => ({
+              id: i + 1,
+              title: `Trending Movie ${i + 1}`,
+              image: `https://picsum.photos/300/450?random=${i + 100}`,
+              type: 'movie',
+              rating: (Math.random() * 4 + 6).toFixed(1),
+              year: 2024,
+              genre: ['Action', 'Drama'][Math.floor(Math.random() * 2)]
+            }))
           },
           {
             title: 'Popular Movies',
             category: 'popular',
-            items: formattedPopular
+            items: Array.from({ length: 12 }, (_, i) => ({
+              id: i + 20,
+              title: `Popular Movie ${i + 1}`,
+              image: `https://picsum.photos/300/450?random=${i + 200}`,
+              type: 'movie',
+              rating: (Math.random() * 4 + 6).toFixed(1),
+              year: 2024,
+              genre: ['Thriller', 'Comedy'][Math.floor(Math.random() * 2)]
+            }))
           },
           {
-            title: 'Top Rated',
-            category: 'top-rated',
-            items: formattedTopRated
+            title: 'Top Rated TV Shows',
+            category: 'tv-shows',
+            items: Array.from({ length: 12 }, (_, i) => ({
+              id: i + 40,
+              title: `TV Show ${i + 1}`,
+              image: `https://picsum.photos/300/450?random=${i + 300}`,
+              type: 'tv',
+              rating: (Math.random() * 4 + 6).toFixed(1),
+              year: 2024,
+              genre: ['Drama', 'Sci-Fi'][Math.floor(Math.random() * 2)]
+            }))
           },
           {
             title: 'Action & Adventure',
             category: 'action',
-            items: formattedAction
-          },
-          {
-            title: 'Popular TV Shows',
-            category: 'tv',
-            items: formattedTV
-          },
-          {
-            title: 'Comedy Specials',
-            category: 'comedy',
-            items: formattedComedy
-          }
-        ]);
-      } catch (error) {
-        console.error('Error loading content:', error);
-        // Fallback to demo data with video IDs
-        const demoTrailers = ['dQw4w9WgXcQ', 'jNQXAC9IVRw', '9bZkp7q19f0', 'kJQP7kiw5Fk', 'fJ9rUzIMcZQ'];
-        setContentRows([
-          {
-            title: 'Trending Now',
-            category: 'trending',
-            items: Array.from({ length: 10 }, (_, i) => ({
-              id: i + 1,
-              title: `Trending Movie ${i + 1}`,
-              image: `https://picsum.photos/300/450?random=${i + 1}`,
+            items: Array.from({ length: 12 }, (_, i) => ({
+              id: i + 60,
+              title: `Action Movie ${i + 1}`,
+              image: `https://picsum.photos/300/450?random=${i + 400}`,
               type: 'movie',
-              videoId: demoTrailers[i % demoTrailers.length],
-              isYouTube: true,
-              rating: (Math.random() * 4 + 6).toFixed(1)
+              rating: (Math.random() * 4 + 6).toFixed(1),
+              year: 2024,
+              genre: 'Action'
             }))
           }
-        ]);
+        ];
+
+        setContentRows(demoContent);
+      } catch (error) {
+        console.error('Error loading content:', error);
       } finally {
         setLoading(false);
       }
@@ -99,7 +80,6 @@ const HomePage = () => {
   if (loading) {
     return (
       <div className="home-page">
-        <HeroSection />
         <div className="loading-container">
           <div className="spinner"></div>
           <p>Loading amazing content...</p>
@@ -109,7 +89,7 @@ const HomePage = () => {
   }
 
   return (
-    <div className="home-page">
+    <div className="home-page fade-in">
       <HeroSection />
       <div className="content-section">
         {contentRows.map((row, index) => (
@@ -126,4 +106,3 @@ const HomePage = () => {
 };
 
 export default HomePage;
-

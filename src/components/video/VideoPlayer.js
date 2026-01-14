@@ -1,43 +1,46 @@
-import React, { useState } from 'react';
+import React from 'react';
 import './VideoPlayer.css';
 
-const VideoPlayer = ({ videoId, title, onClose, isYouTube = false }) => {
-  const [loading, setLoading] = useState(true);
-
-  const embedUrl = isYouTube 
-    ? `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`
-    : videoId;
+const VideoPlayer = ({ videoId, title, isYouTube, onClose }) => {
+  const handleDemoPlay = () => {
+    alert(`Demo video: ${title}\nThis would play the actual video in production with proper API keys.`);
+    onClose();
+  };
 
   return (
     <div className="video-player-overlay" onClick={onClose}>
       <div className="video-player-container" onClick={(e) => e.stopPropagation()}>
-        <button className="video-close-btn" onClick={onClose}>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
-          </svg>
-        </button>
-        <div className="video-wrapper">
-          {loading && (
-            <div className="video-loading">
-              <div className="spinner"></div>
-              <p>Loading video...</p>
+        <div className="video-player-header">
+          <h3>{title}</h3>
+          <button className="close-btn" onClick={onClose}>×</button>
+        </div>
+        <div className="video-player-content">
+          {isYouTube ? (
+            <iframe
+              src={`https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`}
+              title={title}
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          ) : (
+            <div className="demo-video-placeholder">
+              <div className="demo-video-icon">
+                <svg width="80" height="80" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </div>
+              <h4>{title}</h4>
+              <p>Demo content - Add YouTube API key to play real videos</p>
+              <button className="demo-play-btn" onClick={handleDemoPlay}>
+                Play Demo
+              </button>
             </div>
           )}
-          <iframe
-            src={embedUrl}
-            title={title}
-            frameBorder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-            onLoad={() => setLoading(false)}
-            className="video-iframe"
-          ></iframe>
         </div>
-        <h3 className="video-title">{title}</h3>
       </div>
     </div>
   );
 };
 
 export default VideoPlayer;
-

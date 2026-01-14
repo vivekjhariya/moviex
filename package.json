@@ -1,13 +1,19 @@
 {
   "name": "moviflex",
-  "version": "1.0.0",
-  "description": "A Netflix-style streaming platform with advanced UI",
+  "version": "2.0.0",
+  "description": "A modern Netflix-style streaming platform built with React and Docker support",
+  "author": {
+    "name": "Vivek Vhariya",
+    "email": "vivekjhariya241@gmail.com"
+  },
   "private": true,
   "dependencies": {
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-router-dom": "^6.20.0",
-    "react-scripts": "5.0.1"
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0",
+    "react-scripts": "5.0.1",
+    "serve": "^14.2.3",
+    "lucide-react": "^0.460.0"
   },
   "scripts": {
     "start": "react-scripts start",
@@ -33,4 +39,3 @@
     ]
   }
 }
-
